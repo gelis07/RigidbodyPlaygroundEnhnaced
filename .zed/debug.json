@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Debug rb (GDB)",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "/home/Gelis/rb/debug/rb",
+    "args": [],
+    "cwd": "/home/Gelis/rb/debug"
+  }
+]
