@@ -47,6 +47,7 @@ vscode/
 .cache/
 debug/
 tests/
+imgui.ini
 
 # CMake generated files
 CMakeFiles/
