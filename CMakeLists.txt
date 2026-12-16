@@ -20,9 +20,9 @@ add_executable(rb
 )
 
 target_compile_options(rb PRIVATE
-    -Ofast
+    # -Ofast
     -march=native
-    -funroll-loops
-    -finline-functions
+    # -funroll-loops
+    # -finline-functions
 )
 target_link_libraries(rb PRIVATE raylib)

@@ -85,17 +85,14 @@ void CollisionResolution(collisionDetectionData& colDetection, Rectangles& cs, i
     matrixMultJactAin(J.data(), Ain.data(), A.data(), s, dof);
 
     //The solver requires this, to make the iterations faster and more SIMD friendly.
-    std::vector<float> AinvDiag(s);
-    for(int i = 0 ; i < s; i++)
-        AinvDiag[i] = 1.0f / A[i*s+i];
 
     
     auto endMatrixBuild = std::chrono::steady_clock::now();
-    std::vector<float> I(s, 0.0f);
-
     
+    std::vector<float> I(s, 0.0f);
     SolveSystem(A.data(), b.data(), {I.data(), colDetection.max.data(), colDetection.min.data()}, s);
     auto solveMatrixEnd = std::chrono::steady_clock::now();
+
 
     ss << "Build matrices: " << std::chrono::duration<float, std::milli>(endMatrixBuild - startMatrixBuild).count() << '\n';
     ss << "Solve system: " << std::chrono::duration<float, std::milli>(solveMatrixEnd - endMatrixBuild).count() << '\n';

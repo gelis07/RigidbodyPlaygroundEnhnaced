@@ -1,6 +1,8 @@
 #pragma once
 #include <cmath>
 
+
+
 struct vec 
 {
     float x,y;
@@ -113,6 +115,27 @@ inline void SolveSystem(const float* A, const float* b, multiplier mult, int n)
                     sum += mult.x[j] * A[i*n+j];
             }
             mult.x[i] = clamp((b[i] - sum) / A[i*n+i], mult.min[i], mult.max[i]);
+        }
+    }
+}
+inline void SolveSystemNotClamped(const float* A, const float* b, float* x, int n)
+{
+    for(int rep = 0; rep < reps; rep++)
+    {
+        for(int i = 0; i < n; i++)
+        {
+            if(std::abs(A[i*n+i]) <= 1e-8f)
+            {
+                x[i] = 0.0f;
+                continue;
+            }
+            float sum = 0.0f;
+            for(int j = 0; j < n; j++)
+            {
+                if(i != j)
+                    sum += x[j] * A[i*n+j];
+            }
+            x[i] = (b[i] - sum) / A[i*n+i];
         }
     }
 }

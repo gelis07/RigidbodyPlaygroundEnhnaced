@@ -108,7 +108,7 @@ void stepPhysics(Rectangles& cs, std::vector<vec>& points, int n, int compN, flo
     updatePositions(cs, n, dt);
 
     auto frameEnd = std::chrono::steady_clock::now();
-    ss << "Frame dt: " << std::chrono::duration<float, std::milli>(frameEnd - frameStart).count() << '\n';
+    // ss << "Frame dt: " << std::chrono::duration<float, std::milli>(frameEnd - frameStart).count() << '\n';
     ss << n;
 }
 
